@@ -1,0 +1,11 @@
+{
+  "name": "Totalna Promjena PRO",
+  "short_name": "TP PRO",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#08090d",
+  "theme_color": "#0a0a0f",
+  "lang": "bs",
+  "description": "Dnevni tracker za totalnu promjenu života i izgleda.",
+  "icons": []
+}

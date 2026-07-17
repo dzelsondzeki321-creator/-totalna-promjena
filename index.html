@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="manifest" href="manifest.json">
+<title>⚡ TOTALNA PROMJENA</title>
+<style>
+:root{--bg:#08090d;--panel:#11131a;--panel2:#171a23;--line:#252a36;--text:#f6f7fb;--muted:#8e98aa;--purple:#8b5cf6;--green:#34d399;--yellow:#fbbf24;--red:#fb7185;--blue:#60a5fa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#1b1230 0,#08090d 35%),#08090d;color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}.app{max-width:900px;margin:auto;padding:18px 14px 42px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:18px}h1{font-size:27px;letter-spacing:-1px;margin:0;font-weight:900}.sub{color:var(--muted);font-size:13px;margin-top:5px}.level{border:1px solid #4a347f;background:#211638;color:#d8caff;padding:8px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.nav{display:flex;gap:8px;overflow:auto;margin-bottom:14px}.nav button{white-space:nowrap}
+button{border:0;background:var(--purple);color:#fff;font-weight:800;border-radius:11px;padding:10px 13px;cursor:pointer}button.secondary{background:var(--panel2);color:#dbe2ee;border:1px solid var(--line)}button.danger{background:#351923;color:#ff9eb0;border:1px solid #693043}
+.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}.card{background:rgba(17,19,26,.92);border:1px solid var(--line);border-radius:19px;padding:16px;margin-bottom:14px}.hero{padding:20px;background:linear-gradient(135deg,#181127,#11131a)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.date{font-size:19px;font-weight:900}.muted{color:var(--muted);font-size:12px}.score{font-size:42px;font-weight:950;letter-spacing:-2px}.progress{height:11px;background:#242a37;border-radius:99px;overflow:hidden;margin:14px 0 8px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--green));transition:.3s}.progressrow{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{background:var(--panel2);padding:13px 8px;border-radius:14px;text-align:center}.stat strong{font-size:22px;display:block}.stat span{font-size:10px;color:var(--muted)}
+h2{font-size:15px;margin:0 0 12px}.section{margin-top:18px}.task{display:flex;align-items:center;gap:11px;padding:11px 3px;border-bottom:1px solid var(--line);cursor:pointer}.task:last-child{border-bottom:0}.check{width:23px;height:23px;border-radius:7px;border:2px solid #596478;flex:none;display:grid;place-items:center}.task.done .check{background:var(--green);border-color:var(--green);color:#04271e}.task.done .check:after{content:"✓";font-weight:950}.task.done .txt{text-decoration:line-through;color:#6f7a8e}.txt{font-size:13px;line-height:1.25}.tag{margin-left:auto;color:var(--muted);font-size:10px}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.quick button{background:var(--panel2);border:1px solid var(--line);text-align:left}.quick b{display:block;font-size:17px}.quick span{font-size:10px;color:var(--muted)}
+.quote{font-size:19px;font-weight:800;line-height:1.2}.quote small{display:block;color:var(--muted);font-size:11px;margin-top:10px;font-weight:500}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.calday{min-height:60px;background:var(--panel2);border-radius:10px;padding:6px;font-size:11px;cursor:pointer}.calday .num{font-weight:900}.calday .pct{font-size:10px;color:var(--muted);margin-top:7px}.calday.good{outline:1px solid var(--green)}.calday.mid{outline:1px solid var(--yellow)}.calhead{color:var(--muted);font-size:10px;text-align:center}
+.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.field input,.field textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text);font:inherit}.field textarea{min-height:90px;resize:vertical}
+.barChart{height:190px;display:flex;align-items:end;gap:7px;border-bottom:1px solid var(--line);padding:10px 0}.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:end}.col .fill{width:100%;max-width:26px;background:linear-gradient(var(--purple),var(--green));border-radius:6px 6px 0 0;min-height:3px}.col span{font-size:9px;color:var(--muted)}
+footer{text-align:center;color:#5d6676;font-size:11px;margin-top:20px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr 1fr}.score{font-size:36px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><h1>⚡ TOTALNA PROMJENA</h1><div class="sub">Tvoj život. Tvoj rezultat. Nema izgovora.</div></div><div class="level" id="level">LEVEL 1</div></header>
+<div class="nav">
+<button data-view="today">DANAS</button><button class="secondary" data-view="calendar">KALENDAR</button><button class="secondary" data-view="progress">NAPREDAK</button><button class="secondary" data-view="profile">PROFIL</button>
+</div>
+
+<section id="today" class="view active">
+<div class="grid">
+<div>
+<div class="card hero"><div class="top"><div><div class="date" id="date"></div><div class="muted">Današnji rezultat</div></div><div class="score" id="score">0%</div></div><div class="progress"><div class="bar" id="bar"></div></div><div class="progressrow"><span id="doneText">0 / 0 zadataka</span><span id="xp">0 XP</span></div></div>
+<div class="card"><div class="top"><h2>DNEVNI CHECKLIST</h2><button class="danger" id="reset">RESET</button></div><div id="tasks"></div></div>
+</div>
+<div>
+<div class="card"><h2>📊 STATISTIKA</h2><div class="stats"><div class="stat"><strong id="streak">0</strong><span>STREAK</span></div><div class="stat"><strong id="best">0%</strong><span>NAJBOLJI</span></div><div class="stat"><strong id="active">0</strong><span>AKTIVNI DANI</span></div><div class="stat"><strong id="totalxp">0</strong><span>XP</span></div></div></div>
+<div class="card"><h2>⚡ BRZI UNOS</h2><div class="quick"><button id="water"><b>💧 <span id="waterCount">0</span>/8</b><span>Čaše vode</span></button><button id="sleep"><b>😴 <span id="sleepValue">—</span></b><span>Sati sna</span></button><button id="weight"><b>⚖️ <span id="weightValue">—</span></b><span>Težina</span></button><button id="mood"><b>🔥 <span id="moodValue">—</span></b><span>Kako se osjećaš</span></button></div></div>
+<div class="card"><div class="quote" id="quote"></div></div>
+</div>
+</div>
+</section>
+
+<section id="calendar" class="view"><div class="card"><div class="top"><h2>📅 KALENDAR DISCIPLINE</h2><div class="muted" id="month"></div></div><div class="calendar" id="calendarGrid"></div></div></section>
+
+<section id="progress" class="view"><div class="card"><h2>📈 TVOJ NAPREDAK</h2><div class="muted">Rezultat zadnjih 30 dana</div><div class="barChart" id="chart"></div></div><div class="card"><h2>🧠 BRUTALNA ANALIZA</h2><div class="muted" id="analysis"></div></div></section>
+
+<section id="profile" class="view"><div class="card"><h2>👤 TVOJ PROFIL</h2><div class="formgrid"><div class="field"><label>Ime</label><input id="name" placeholder="Tvoje ime"></div><div class="field"><label>Cilj</label><input id="goal" placeholder="npr. glow up"></div><div class="field"><label>Početna težina</label><input id="startWeight" type="number" placeholder="kg"></div></div><br><button id="saveProfile">SAČUVAJ PROFIL</button></div><div class="card"><h2>📝 DNEVNI DNEVNIK</h2><div class="field"><label>Kako je stvarno prošao dan?</label><textarea id="journal" placeholder="Bez laganja sebi..."></textarea></div><br><button id="saveJournal">SAČUVAJ ZAPIS</button></div></section>
+<footer>Podaci se čuvaju lokalno na tvom uređaju. Aplikacija je tvoj alat — disciplina je tvoj posao.</footer>
+</div>
+<script>
+const TASKS=[
+["🌅 JUTRO",["Ustao/la sam bez snooze-a","Namjestio/la sam krevet","Popio/la sam veliku čašu vode","Bio/la sam na dnevnom svjetlu 5–10 min","Nisam dirao/la telefon prvih 30 min","Napisao/la sam 3 najvažnije stvari","Istezanje / mobilnost 5–10 min"]],
+["🏋️ TIJELO",["Odradio/la sam trening ili aktivno kretanje","Hodao/la sam najmanje 20–30 min","Radio/la sam na držanju tijela"]],
+["🧼 IZGLED & HIGIJENA",["Tuširao/la sam se","Očistio/la sam zube 2×","Uradio/la sam njegu lica","Nosio/la sam čistu i urednu odjeću","Provjerio/la sam nokte / kosu / dah"]],
+["💻 PRODUKTIVNOST",["Uradio/la sam 3 najvažnija zadatka","Radio/la sam bez besciljnog skrolanja","Učio/la sam ili radio/la na korisnoj vještini 30 min","Pročitao/la sam ili naučio/la nešto korisno"]],
+["🍽️ HRANA & KRETANJE",["Imao/la sam protein u glavnim obrocima","Jeo/la sam većinom normalnu hranu","Nisam jeo/la do pucanja","Prošetao/la sam nakon obroka"]],
+["📵 VEČER",["Pospremio/la sam prostor 10 min","Pripremio/la sam stvari za sutra","Ograničio/la sam besciljno skrolanje","Uradio/la sam večernju higijenu","Napisao/la sam iskrenu samoanalizu"]],
+["😴 SPAVANJE",["Telefon nije bio u krevetu","Legao/la sam na vrijeme","Ciljao/la sam 7–9 sati sna"]]
+];
+const quotes=["Ne moraš biti motivisan/a. Moraš biti dosljedan/na.","Tvoj budući ja gleda šta radiš danas.","Nema transformacije bez ponavljanja.","Ako pregovaraš sa sobom svaki dan, već si izgubio/la.","Disciplina je samopoštovanje u akciji.","Nije problem što ne znaš šta treba. Problem je što ne radiš ono što znaš."];
+const today=()=>new Date().toISOString().slice(0,10), key=d=>"tp_pro_"+d, all=()=>TASKS.flatMap(x=>x[1]);
+function data(d=today()){return JSON.parse(localStorage.getItem(key(d))||"{}")} function save(d,x){localStorage.setItem(key(d),JSON.stringify(x))}
+function pct(d=today()){let x=data(d), n=0; TASKS.forEach(([,ts],s)=>ts.forEach((_,i)=>n+=x["t"+s+"_"+i]?1:0));return Math.round(n/all().length*100)}
+function xpTotal(){let x=0;for(let i=0;i<365;i++){let d=new Date();d.setDate(d.getDate()-i);x+=Math.round(pct(d.toISOString().slice(0,10))*0.8)}return x}
+function renderToday(){let x=data(), done=0; document.getElementById("date").textContent=new Date().toLocaleDateString("bs-BA",{weekday:"long",day:"numeric",month:"long"});let root=document.getElementById("tasks");root.innerHTML="";
+TASKS.forEach(([title,ts],s)=>{let sec=document.createElement("div");sec.className="section";sec.innerHTML="<h2>"+title+"</h2>";ts.forEach((t,i)=>{let id="t"+s+"_"+i, ok=!!x[id];if(ok)done++;let el=document.createElement("div");el.className="task"+(ok?" done":"");el.innerHTML='<div class="check"></div><div class="txt">'+t+'</div>';el.onclick=()=>{let d=data();d[id]=!d[id];save(today(),d);renderAll()};sec.appendChild(el)});root.appendChild(sec)});
+let p=pct();document.getElementById("score").textContent=p+"%";document.getElementById("bar").style.width=p+"%";document.getElementById("doneText").textContent=done+" / "+all().length+" zadataka";document.getElementById("xp").textContent=Math.round(done*10)+" XP";let q=data();document.getElementById("waterCount").textContent=q.water||0;document.getElementById("sleepValue").textContent=q.sleep? q.sleep+"h":"—";document.getElementById("weightValue").textContent=q.weight? q.weight+"kg":"—";document.getElementById("moodValue").textContent=q.mood||"—";document.getElementById("quote").innerHTML=quotes[new Date().getDate()%quotes.length]+'<small>— Pročitaj ponovo kad ti se ne da.</small>'}
+function stats(){let best=0,active=0,streak=0;for(let i=0;i<365;i++){let d=new Date();d.setDate(d.getDate()-i);let p=pct(d.toISOString().slice(0,10));best=Math.max(best,p);if(p>0)active++;if(i===streak&&p>0)streak++}document.getElementById("streak").textContent=streak;document.getElementById("best").textContent=best+"%";document.getElementById("active").textContent=active;document.getElementById("totalxp").textContent=xpTotal();document.getElementById("level").textContent="LEVEL "+(Math.floor(xpTotal()/500)+1)}
+function renderCalendar(){let g=document.getElementById("calendarGrid");g.innerHTML="";["PON","UTO","SRI","ČET","PET","SUB","NED"].forEach(x=>{let e=document.createElement("div");e.className="calhead";e.textContent=x;g.appendChild(e)});let now=new Date(), first=new Date(now.getFullYear(),now.getMonth(),1), offset=(first.getDay()+6)%7;for(let i=0;i<offset;i++)g.appendChild(document.createElement("div"));let days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();document.getElementById("month").textContent=now.toLocaleDateString("bs-BA",{month:"long",year:"numeric"});for(let d=1;d<=days;d++){let date=new Date(now.getFullYear(),now.getMonth(),d), ds=date.toISOString().slice(0,10),p=pct(ds),e=document.createElement("div");e.className="calday "+(p>=80?"good":p>0?"mid":"");e.innerHTML='<div class="num">'+d+'</div><div class="pct">'+p+'%</div>';g.appendChild(e)}}
+function renderChart(){let c=document.getElementById("chart");c.innerHTML="";let vals=[];for(let i=29;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);vals.push(pct(d.toISOString().slice(0,10)))}vals.forEach((p,i)=>{let e=document.createElement("div");e.className="col";e.innerHTML='<div class="fill" style="height:'+Math.max(3,p*1.6)+'px"></div><span>'+((i+1)%5===0?"-"+(29-i):"")+'</span>';c.appendChild(e)});let avg=Math.round(vals.reduce((a,b)=>a+b,0)/30),last=vals[29];document.getElementById("analysis").textContent=last===0?"Danas još nema rezultata. To nije tragedija — ali ne pravi se da si napredovao/la ako nisi počeo/la.":`Tvoj prosjek zadnjih 30 dana je ${avg}%. Danas si na ${last}%. ${last>=avg?"Danas si iznad svog prosjeka. Ne spuštaj gas.":"Danas si ispod svog prosjeka. Ne traži izgovor — sutra popravi rezultat."}`}
+function profile(){let p=JSON.parse(localStorage.getItem("tp_profile")||"{}");["name","goal","startWeight"].forEach(k=>document.getElementById(k).value=p[k]||"");let x=data();document.getElementById("journal").value=x.journal||""}
+function renderAll(){renderToday();stats();renderCalendar();renderChart();profile()}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.add("secondary"));b.classList.remove("secondary");document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));document.getElementById(b.dataset.view).classList.add("active")});
+document.getElementById("reset").onclick=()=>{if(confirm("Stvarno obrisati današnji rezultat?")){localStorage.removeItem(key());renderAll()}};
+document.getElementById("water").onclick=()=>{let x=data();x.water=((x.water||0)+1)%9;save(today(),x);renderAll()};
+document.getElementById("sleep").onclick=()=>{let v=prompt("Koliko sati si spavao/la?");if(v){let x=data();x.sleep=v;save(today(),x);renderAll()}};
+document.getElementById("weight").onclick=()=>{let v=prompt("Tvoja trenutna težina (kg)?");if(v){let x=data();x.weight=v;save(today(),x);renderAll()}};
+document.getElementById("mood").onclick=()=>{let v=prompt("Kako se osjećaš? (1–10)");if(v){let x=data();x.mood=v+"/10";save(today(),x);renderAll()}};
+document.getElementById("saveProfile").onclick=()=>{let p={};["name","goal","startWeight"].forEach(k=>p[k]=document.getElementById(k).value);localStorage.setItem("tp_profile",JSON.stringify(p));alert("Profil sačuvan.")};
+document.getElementById("saveJournal").onclick=()=>{let x=data();x.journal=document.getElementById("journal").value;save(today(),x);alert("Zapis sačuvan.")};
+renderAll();
+</script>
+</body>
+</html>
